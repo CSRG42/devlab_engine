@@ -30,19 +30,27 @@ meu-projeto/
 ├── tests/           # Scripts de testes unitários e de integração
 ├── .devlab_stack    # Identificador da stack tecnológica utilizada
 ├── .devlab_version  # Controle de versão semântica do projeto
-├── .gitignore       # Regras para ignorar arquivos (incluindo build e releases)
+├── .gitignore       # Regras para ignorar arquivos (build, releases, node_modules, .env, etc.)
+├── .env.example     # Template de variáveis de ambiente (copie para .env)
+├── LICENSES         # Licença MIT (bilingue)
+├── CONTRIBUTING.md  # Guia de contribuição
+├── CODE_OF_CONDUCT.md # Código de conduta
+├── CHANGELOG.md     # Histórico de mudanças
 └── README.md        # Guia rápido e visão geral do projeto
 ```
 
-| Pasta       | Função           | Descrição                                              |
-| :---------- | :--------------- | :----------------------------------------------------- |
-| `src/`      | **Source**       | Onde fica o código principal e os scripts de execução. |
-| `docs/`     | **Documentação** | Manuais, guias e referências do projeto.               |
-| `tests/`    | **Testes**       | Scripts de validação e unit tests.                     |
-| `logs/`     | **Registros**    | Logs de execução, erros e depuração.                   |
-| `assets/`   | **Recursos**     | Arquivos estáticos (imagens, CSS, ícones).             |
-| `build/`    | **Build**        | Código compilado ou minificado para produção.          |
-| `releases/` | **Releases**     | Versões finais empacotadas para distribuição.          |
+| Pasta/Arquivo  | Função           | Descrição                                               |
+| :------------- | :--------------- | :------------------------------------------------------ |
+| `src/`         | **Source**       | Onde fica o código principal e os scripts de execução.  |
+| `docs/`        | **Documentação** | Manuais, guias e referências do projeto.                |
+| `tests/`       | **Testes**       | Scripts de validação e unit tests.                      |
+| `logs/`        | **Registros**    | Logs de execução, erros e depuração (inclui .gitkeep).  |
+| `assets/`      | **Recursos**     | Arquivos estáticos (imagens, CSS, ícones).              |
+| `build/`       | **Build**        | Código compilado ou minificado para produção.           |
+| `releases/`    | **Releases**     | Versões finais empacotadas para distribuição.           |
+| `.gitignore`   | **Git Ignore**   | Regras para ignorar arquivos (build, deps, .env, IDE).  |
+| `.env.example` | **Env Template** | Template de variáveis de ambiente (copie para .env).    |
+| `.gitkeep`     | **Git Keep**     | Mantém pastas vazias versionadas (em logs, build, etc). |
 
 ---
 
@@ -150,6 +158,20 @@ git log --oneline --graph --all -n 5 > historico.txt
 #Histórico de Alterações Recentes (Código):
 git log -p --all -n 5 > mudancas_completas.txt
 ```
+
+---
+
+## 📚 Documentação do Projeto
+
+| Arquivo | Descrição |
+|---------|-----------|
+| `README.md` | Este arquivo — visão geral, instalação, uso |
+| `CHANGELOG.md` | Histórico automático de mudanças por versão |
+| `Historico.md` | Registro cronológico de ciclos (planejamento, implementação, auditoria, fechamento) |
+| `Versoes.md` | Notas de evolução, critérios SemVer, roadmap |
+| `CONTRIBUTING.md` | Guia de contribuição |
+| `CODE_OF_CONDUCT.md` | Código de conduta da comunidade |
+| `LICENSES` | Licença MIT (Inglês + Português) |
 
 ---
 

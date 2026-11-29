@@ -2,7 +2,7 @@
 # ==============================================================================
 # Project: devlab_engine
 # Stack:   Bash
-# Version: 1.0.64
+# Version: 1.0.65
 # Author:  César Godinho (CSRG42)
 # License: MIT License
 # Created: 23/09/2026 19:05
@@ -274,6 +274,96 @@ while true; do
     cd "$PROJECT_PATH" || exit 1
 
     # =========================
+    # .gitkeep PARA PASTAS VAZIAS
+    # =========================
+    for dir in src docs tests logs assets build releases; do
+        touch "$dir/.gitkeep"
+    done
+
+    # =========================
+    # .gitignore E .env.example
+    # =========================
+    cat <<'EOF' > .gitignore
+# Dependencies
+node_modules/
+vendor/
+venv/
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+build/
+dist/
+*.o
+*.so
+*.dylib
+*.dll
+*.exe
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE/Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Releases
+releases/
+*.deb
+*.rpm
+*.zip
+*.tar.gz
+
+# Temp files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Cache
+.cache/
+*.cache
+EOF
+
+    cat <<'EOF' > .env.example
+# Exemplo de variáveis de ambiente
+# Copie este arquivo para .env e preencha os valores
+# NUNCA versionar o arquivo .env real!
+
+# APP_ENV=development
+# APP_DEBUG=true
+# APP_KEY=
+
+# DATABASE_URL=postgresql://user:pass@localhost:5432/dbname
+# REDIS_URL=redis://localhost:6379
+
+# API_KEYS=
+# SECRET_KEY=
+EOF
+
+    # =========================
     # TEMPLATES
     # =========================
     case $STACK_OPT in
@@ -299,7 +389,7 @@ while true; do
     # =========================
     # CRIAÇÃO INICIAL
     # =========================
-    mkdir -p src docs logs build tests assets
+    # Pastas já criadas com .gitkeep acima
 
     case $STACK_OPT in
         1) create_file_with_header "src/index.html" "<!DOCTYPE html>" "<html>" "<head>" "    <title>$PROJECT_SAFE_NAME</title>" "</head>" "<body>" "    <h1>🚀 $PROJECT_SAFE_NAME</h1>" "</body>" "</html>" ;;
@@ -1299,14 +1389,43 @@ while true; do
                 USER_NAME=$(gh api user -q .login)
                 echo -e "\n${RED}💣 Deletando repositório no GitHub...${NC}"
                 
-                if gh repo delete "$USER_NAME/$REPO_NAME" --yes &>/dev/null; then
+                # Função para tentar deletar
+                try_delete_repo() {
+                    gh repo delete "$USER_NAME/$REPO_NAME" --yes 2>/dev/null
+                }
+                
+                # Primeira tentativa
+                if try_delete_repo; then
                     echo -e "${GREEN}✅ Repositório deletado do GitHub com sucesso!${NC}"
                     if git remote | grep -q "origin"; then
                         git remote remove origin
                         echo -e "${YELLOW}🧹 Vinculação remota (origin) removida do projeto local.${NC}"
                     fi
                 else
-                    echo -e "${RED}❌ Falha ao deletar repositório. Verifique permissões do GH CLI.${NC}"
+                    echo -e "${RED}❌ Falha ao deletar repositório.${NC}"
+                    echo -e "${YELLOW}💡 Causa provável: Token do GH CLI sem permissão 'delete_repo'.${NC}"
+                    echo -e "${YELLOW}🔧 Tentando corrigir automaticamente...${NC}"
+                    echo -e "${YELLOW}   Executando: gh auth refresh -h github.com -s delete_repo${NC}"
+                    echo -e "${BLUE}   (Seu navegador abrirá para autorizar a nova permissão)${NC}"
+                    
+                    # Tenta atualizar o token com escopo delete_repo
+                    if gh auth refresh -h github.com -s delete_repo; then
+                        echo -e "${GREEN}✅ Permissão 'delete_repo' concedida! Tentando deletar novamente...${NC}"
+                        
+                        # Segunda tentativa após refresh
+                        if try_delete_repo; then
+                            echo -e "${GREEN}✅ Repositório deletado do GitHub com sucesso!${NC}"
+                            if git remote | grep -q "origin"; then
+                                git remote remove origin
+                                echo -e "${YELLOW}🧹 Vinculação remota (origin) removida do projeto local.${NC}"
+                            fi
+                        else
+                            echo -e "${RED}❌ Falha persistente ao deletar. Verifique manualmente no GitHub.${NC}"
+                        fi
+                    else
+                        echo -e "${RED}❌ Falha ao atualizar permissão. Execute manualmente:${NC}"
+                        echo -e "${YELLOW}   gh auth refresh -h github.com -s delete_repo${NC}"
+                    fi
                 fi
             else
                 echo -e "\n${BLUE}ℹ️ Confirmação incorreta. Operação cancelada.${NC}"

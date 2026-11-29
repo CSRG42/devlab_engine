@@ -265,6 +265,96 @@ while true; do
     cd "$PROJECT_PATH" || exit 1
 
     # =========================
+    # .gitkeep PARA PASTAS VAZIAS
+    # =========================
+    for dir in src docs tests logs assets build releases; do
+        touch "$dir/.gitkeep"
+    done
+
+    # =========================
+    # .gitignore E .env.example
+    # =========================
+    cat <<'EOF' > .gitignore
+# Dependencies
+node_modules/
+vendor/
+venv/
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+build/
+dist/
+*.o
+*.so
+*.dylib
+*.dll
+*.exe
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE/Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Releases
+releases/
+*.deb
+*.rpm
+*.zip
+*.tar.gz
+
+# Temp files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Cache
+.cache/
+*.cache
+EOF
+
+    cat <<'EOF' > .env.example
+# Exemplo de variáveis de ambiente
+# Copie este arquivo para .env e preencha os valores
+# NUNCA versionar o arquivo .env real!
+
+# APP_ENV=development
+# APP_DEBUG=true
+# APP_KEY=
+
+# DATABASE_URL=postgresql://user:pass@localhost:5432/dbname
+# REDIS_URL=redis://localhost:6379
+
+# API_KEYS=
+# SECRET_KEY=
+EOF
+
+    # =========================
     # TEMPLATES
     # =========================
     case $STACK_OPT in
@@ -290,7 +380,7 @@ while true; do
     # =========================
     # CRIAÇÃO INICIAL
     # =========================
-    mkdir -p src docs logs build tests assets
+    # Pastas já criadas com .gitkeep acima
 
     case $STACK_OPT in
         1) create_file_with_header "src/index.html" "<!DOCTYPE html>" "<html>" "<head>" "    <title>$PROJECT_SAFE_NAME</title>" "</head>" "<body>" "    <h1>🚀 $PROJECT_SAFE_NAME</h1>" "</body>" "</html>" ;;

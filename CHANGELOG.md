@@ -2,6 +2,25 @@
 
 Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 
+## [1.0.65] - 2026-11-29
+### 🛠️ Manutenção Geral
+- Atualização automática
+- [Descrição manual]
+
+## [1.0.65] - 2026-11-28
+### 🐛 Correções de Bugs
+- Correção no `devlab_git_manager.sh`: Exclusão de repositório GitHub agora tenta renovar automaticamente o token com escopo `delete_repo` via `gh auth refresh -h github.com -s delete_repo` quando falha por permissão insuficiente
+- Melhoria na mensagem de erro orientando o usuário sobre a causa (token sem escopo `delete_repo`) e solução
+
+### 🚀 Adicionado
+- Criação automática de `.gitkeep` nas pastas do projeto (`src`, `docs`, `tests`, `logs`, `assets`, `build`, `releases`) para persistência no Git
+- Criação automática de `.gitignore` com regras padrão para Node.js, Python, PHP, Java, Go, Rust, build, logs, IDE, releases, cache
+- Criação automática de `.env.example` como template para variáveis de ambiente (o `.env` real NÃO é versionado)
+
+### ♻️ Refatoração de Código
+- Removido `mkdir -p src docs logs build tests assets` duplicado que vinha após a criação das pastas com `.gitkeep`
+- Aplicado em: `src/main.sh`, `releases/setup_devlab.sh`, `tests/devlab_engine.sh`
+
 ## [1.0.64] - 2026-10-17
 ### ♻️ Refatoração de Código
 - Atualização automática
@@ -104,7 +123,7 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 ### 🧪 Testes Automatizados
 - Validado novo ciclo de atualização automática após avanço das versões intermediárias até `v1.0.47`
 - Confirmada atualização incremental do header em `src/main.sh`:
-  `Version: 1.0.60 → Version: 1.0.60`
+  `Version: 1.0.65 → Version: 1.0.65`
 - Persistido novo snapshot de versão com hash (`fea09d5`) em `.devlab_version`
 - Registrada entrada automática correspondente no `CHANGELOG.md`
 - Evidenciada regressão severa de contaminação de stage com multiplicação massiva de `typeset`
@@ -131,9 +150,9 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
   - arquivos relacionados ao `generate_header()`
 - Confirmado impacto direto da ausência de filtros no versionamento automático
 - `releases/setup_devlab.sh` voltou a ter header atualizado automaticamente:
-  `Version: 1.0.60 → Version: 1.0.60`
+  `Version: 1.0.65 → Version: 1.0.65`
 - `src/main.sh` também recebeu atualização automática de header:
-  `Version: 1.0.60 → Version: 1.0.60`
+  `Version: 1.0.65 → Version: 1.0.65`
 - Persistência do problema de contaminação com múltiplas inserções de `typeset`
 - Validado que remover proteções reabre o risco de alterar arquivos críticos de template e release
 - Registrado novo snapshot de versão com hash em `.devlab_version`
@@ -172,7 +191,7 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
   - `setup_devlab.sh`
   - arquivos relacionados ao `generate_header()`
 - Aplicado regex seguro para atualizar apenas padrões como:
-  `Version: 1.0.60`
+  `Version: 1.0.65`
 - Garantido que linhas como:
   `Version: $PROJECT_VERSION`
   sejam preservadas e não sobrescritas

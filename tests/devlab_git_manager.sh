@@ -754,14 +754,43 @@ while true; do
                 USER_NAME=$(gh api user -q .login)
                 echo -e "\n${RED}💣 Deletando repositório no GitHub...${NC}"
                 
-                if gh repo delete "$USER_NAME/$REPO_NAME" --yes &>/dev/null; then
+                # Função para tentar deletar
+                try_delete_repo() {
+                    gh repo delete "$USER_NAME/$REPO_NAME" --yes 2>/dev/null
+                }
+                
+                # Primeira tentativa
+                if try_delete_repo; then
                     echo -e "${GREEN}✅ Repositório deletado do GitHub com sucesso!${NC}"
                     if git remote | grep -q "origin"; then
                         git remote remove origin
                         echo -e "${YELLOW}🧹 Vinculação remota (origin) removida do projeto local.${NC}"
                     fi
                 else
-                    echo -e "${RED}❌ Falha ao deletar repositório. Verifique permissões do GH CLI.${NC}"
+                    echo -e "${RED}❌ Falha ao deletar repositório.${NC}"
+                    echo -e "${YELLOW}💡 Causa provável: Token do GH CLI sem permissão 'delete_repo'.${NC}"
+                    echo -e "${YELLOW}🔧 Tentando corrigir automaticamente...${NC}"
+                    echo -e "${YELLOW}   Executando: gh auth refresh -h github.com -s delete_repo${NC}"
+                    echo -e "${BLUE}   (Seu navegador abrirá para autorizar a nova permissão)${NC}"
+                    
+                    # Tenta atualizar o token com escopo delete_repo
+                    if gh auth refresh -h github.com -s delete_repo; then
+                        echo -e "${GREEN}✅ Permissão 'delete_repo' concedida! Tentando deletar novamente...${NC}"
+                        
+                        # Segunda tentativa após refresh
+                        if try_delete_repo; then
+                            echo -e "${GREEN}✅ Repositório deletado do GitHub com sucesso!${NC}"
+                            if git remote | grep -q "origin"; then
+                                git remote remove origin
+                                echo -e "${YELLOW}🧹 Vinculação remota (origin) removida do projeto local.${NC}"
+                            fi
+                        else
+                            echo -e "${RED}❌ Falha persistente ao deletar. Verifique manualmente no GitHub.${NC}"
+                        fi
+                    else
+                        echo -e "${RED}❌ Falha ao atualizar permissão. Execute manualmente:${NC}"
+                        echo -e "${YELLOW}   gh auth refresh -h github.com -s delete_repo${NC}"
+                    fi
                 fi
             else
                 echo -e "\n${BLUE}ℹ️ Confirmação incorreta. Operação cancelada.${NC}"
