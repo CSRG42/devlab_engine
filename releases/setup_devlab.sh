@@ -2,7 +2,7 @@
 # ==============================================================================
 # Project: setup_devlab
 # Stack:   Bash
-# Version: 1.0.66
+# Version: 1.0.69
 # Author:  César Godinho (CSRG42)
 # License: MIT License
 # Created: 23/09/2026 19:05
@@ -2163,7 +2163,7 @@ run_github_manager() {
 # =========================
 get_context() {
     REPO_NAME=$(basename "$PWD")
-    LOCAL_PATH=$(pwd)
+
 
     CURRENT_BRANCH=$(git branch --show-current 2>/dev/null)
     [[ -z "$CURRENT_BRANCH" ]] && CURRENT_BRANCH="main"
@@ -2176,26 +2176,19 @@ get_context() {
     REMOTE_URL=$(git remote get-url origin 2>/dev/null)
 
     if [[ -n "$REMOTE_URL" ]]; then
-        DISPLAY_REMOTE="$REMOTE_URL"
-
         IS_PRIVATE=$(gh repo view --json isPrivate -q .isPrivate 2>/dev/null)
         if [[ "$IS_PRIVATE" == "true" ]]; then
-            PRIVACY_STATUS="PRIVADO"
             PRIVACY_LABEL="PRIVADO"
             COLOR="${GREEN}"
         elif [[ "$IS_PRIVATE" == "false" ]]; then
-            PRIVACY_STATUS="PÚBLICO"
             PRIVACY_LABEL="PÚBLICO"
             COLOR="${YELLOW}"
         else
-            PRIVACY_STATUS="CONECTADO"
             PRIVACY_LABEL="REMOTO"
             COLOR="${GREEN}"
         fi
     else
-        DISPLAY_REMOTE="Não Sincronizado"
         REMOTE_URL="Sem Remote"
-        PRIVACY_STATUS="Localhost (sem GH)"
         PRIVACY_LABEL="LOCAL"
         COLOR="${YELLOW}"
     fi
@@ -3408,7 +3401,7 @@ EOF
 # ==============================================================================
 # Project: devlab_git_manager
 # Stack:   Bash
-# Version: 1.0.66
+# Version: 1.0.69
 # Author:  César Godinho (CSRG42)
 # License: MIT License
 # ==============================================================================
@@ -3576,7 +3569,7 @@ update_file_versions() {
 
 get_context() {
     REPO_NAME=$(basename "$PWD")
-    LOCAL_PATH=$(pwd)
+
 
     CURRENT_BRANCH=$(git branch --show-current 2>/dev/null)
     [[ -z "$CURRENT_BRANCH" ]] && CURRENT_BRANCH="main"
@@ -3589,26 +3582,19 @@ get_context() {
     REMOTE_URL=$(git remote get-url origin 2>/dev/null)
 
     if [[ -n "$REMOTE_URL" ]]; then
-        DISPLAY_REMOTE="$REMOTE_URL"
-
         IS_PRIVATE=$(gh repo view --json isPrivate -q .isPrivate 2>/dev/null)
         if [[ "$IS_PRIVATE" == "true" ]]; then
-            PRIVACY_STATUS="PRIVADO"
             PRIVACY_LABEL="PRIVADO"
             COLOR="${GREEN}"
         elif [[ "$IS_PRIVATE" == "false" ]]; then
-            PRIVACY_STATUS="PÚBLICO"
             PRIVACY_LABEL="PÚBLICO"
             COLOR="${YELLOW}"
         else
-            PRIVACY_STATUS="CONECTADO"
             PRIVACY_LABEL="REMOTO"
             COLOR="${GREEN}"
         fi
     else
-        DISPLAY_REMOTE="Não Sincronizado"
         REMOTE_URL="Sem Remote"
-        PRIVACY_STATUS="Localhost (sem GH)"
         PRIVACY_LABEL="LOCAL"
         COLOR="${YELLOW}"
     fi
@@ -3838,7 +3824,7 @@ run_git_manager() {
                     echo
 
                     echo -e "    1) 🚀 Adicionado           2) 🐛 Corrigido"
-                    echo -e "    3) 🛠️  Manutenção          4) ♻️  Refatorado"
+                    echo -e "    3) 🛠️  Manutenção           4) ♻️  Refatorado"
                     echo -e "    5) ⚡ Performance          6) 🎨 Estilo"
                     echo
                     echo -e "    7) 📝 Documentação         8) 🧪 Testes"

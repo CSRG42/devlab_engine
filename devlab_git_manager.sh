@@ -2,7 +2,7 @@
 # ==============================================================================
 # Project: devlab_git_manager
 # Stack:   Bash
-# Version: 1.0.68
+# Version: 1.0.69
 # Author:  César Godinho (CSRG42)
 # License: MIT License
 # Created: 24/12/2026 10:05
