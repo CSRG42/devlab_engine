@@ -13,6 +13,9 @@ O **DevLab Engine** é uma ferramenta robusta escrita em Bash para acelerar a cr
 - **Git Manager Integrado:** Um menu dedicado para gerenciar commits, push, pull e sincronia com o GitHub via `gh cli`.
 - **Versionamento Automático:** Controle de versão via arquivo `.devlab_version`.
 - **CI/CD Pronto:** Já gera o workflow do GitHub Actions configurado para a stack escolhida.
+- **Memória do Projeto:** Gera e mantém `docs/memoria-projeto.md`, `docs/erros.md` e `docs/acertos.md` para rastrear critérios aprovados, bugs corrigidos e acertos validados.
+- **AGENTS.md Automático:** Gera o arquivo de regras da equipe com setores (`/arquiteto`, `/oraculo`, `/escolhido`, `/agente`, `/operador`, `/chaveiro`) e skills disponíveis.
+
 ---
 
 ## 📁 Estrutura de Pastas Gerada
@@ -32,10 +35,13 @@ meu-projeto/
 ├── .devlab_version  # Controle de versão semântica do projeto
 ├── .gitignore       # Regras para ignorar arquivos (build, releases, node_modules, .env, etc.)
 ├── .env.example     # Template de variáveis de ambiente (copie para .env)
-├── LICENSES         # Licença MIT (bilingue)
+├── LICENSE.md         # Licença MIT (bilingue)
 ├── CONTRIBUTING.md  # Guia de contribuição
 ├── CODE_OF_CONDUCT.md # Código de conduta
 ├── CHANGELOG.md     # Histórico de mudanças
+├── docs/memoria-projeto.md  # Memória persistente de critérios e decisões
+├── docs/erros.md    # Registro de bugs, falhas e correções
+├── docs/acertos.md  # Registro de soluções validadas e boas práticas
 └── README.md        # Guia rápido e visão geral do projeto
 ```
 
@@ -54,6 +60,19 @@ meu-projeto/
 
 ---
 
+## 🧠 Setores da Equipe de Engenharia
+
+| Comando      | Responsabilidade                                                                                                                                                     |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/arquiteto` | Inspeciona o projeto, define plano técnico, etapas, riscos e arquivos afetados; não implementa sozinho.                                                              |
+| `/oraculo`   | Define interface, comportamento e UX quando aplicável; não implementa código de aplicação.                                                                           |
+| `/escolhido` | Implementa exclusivamente o escopo aprovado, seguindo as leis invioláveis e a verificação real.                                                                      |
+| `/agente`    | Audita mudanças, testa cenários e aponta falhas ou riscos em modo somente leitura; não edita código de produção.                                                     |
+| `/operador`  | Cuida de ambiente, build, automação, CI e deploy dentro da autorização explícita.                                                                                    |
+| `/chaveiro`  | Consolida o ciclo, verifica documentação pertinente (incluindo `docs/erros.md` e `docs/acertos.md`) e apresenta resumo final sem executar ações Git não autorizadas. |
+
+---
+
 ## 🎨 Padronização de Commits (Conventional Commits)
 
 Este projeto utiliza emojis e prefixos padronizados para manter um histórico de alterações legível e organizado:
@@ -69,7 +88,10 @@ Este projeto utiliza emojis e prefixos padronizados para manter um histórico de
 | 🔐 **Segurança**    | Patches e chaves de segurança     | 📦 **Dependências** | Atualização de pacotes/libs       |
 | 🌐 **Traduções**    | Localização e idiomas             | 📎 **Assets**       | Manipulação de arquivos estáticos |
 
+---
+
 ## 🤖 Automação DevLab
+
 As operações realizadas pelo **DevLab Git Manager** incluem ícones contextuais (🔄 Sincronização, ⬆️ Push, ⬇️ Pull) para facilitar o rastreio via CLI.
 
 ---
@@ -140,10 +162,10 @@ O motor utiliza prefixos visuais para facilitar a leitura do histórico:
 5. **Changelog:** Utilize os comandos abaixo para documentar o progresso ou auxiliar na atualização manual do arquivo de mudanças:
 
 ```
-#Para salvar o histórico resumido (visual):
+# Para salvar o histórico resumido (visual):
 git log --oneline --graph --all > historico.txt
-      
-#Para salvar o histórico detalhado (com diffs de código):
+       
+# Para salvar o histórico detalhado (com diffs de código):
 git log -p --all > mudancas_completas.txt
 ```
 
@@ -152,10 +174,10 @@ git log -p --all > mudancas_completas.txt
 Se o seu projeto crescer muito, o arquivo `mudancas_completas.txt`  pode ficar gigantesco. Uma boa prática é sugerir ao usuário limitar o log às últimas alterações, por exemplo: `git log -p -n 5` (para ver apenas as últimas 5).
 
 ```
-#Histórico Resumido (Visualização de fluxo):
+# Histórico Resumido (Visualização de fluxo):
 git log --oneline --graph --all -n 5 > historico.txt
-      
-#Histórico de Alterações Recentes (Código):
+       
+# Histórico de Alterações Recentes (Código):
 git log -p --all -n 5 > mudancas_completas.txt
 ```
 
@@ -163,22 +185,18 @@ git log -p --all -n 5 > mudancas_completas.txt
 
 ## 📚 Documentação do Projeto
 
-| Arquivo | Descrição |
-|---------|-----------|
-| `README.md` | Este arquivo — visão geral, instalação, uso |
-| `CHANGELOG.md` | Histórico automático de mudanças por versão |
-| `Historico.md` | Registro cronológico de ciclos (planejamento, implementação, auditoria, fechamento) |
-| `Versoes.md` | Notas de evolução, critérios SemVer, roadmap |
-| `CONTRIBUTING.md` | Guia de contribuição |
-| `CODE_OF_CONDUCT.md` | Código de conduta da comunidade |
-| `LICENSES` | Licença MIT (Inglês + Português) |
-
----
-
-## 🚀 Como usar
-1. Clone o repositório
-2. Instale as dependências (se houver)
-3. Execute o projeto via src/
+| Arquivo                   | Descrição                                                                                        |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| `README.md`               | Este arquivo — visão geral, instalação, uso                                                      |
+| `CHANGELOG.md`            | Histórico automático de mudanças por versão                                                      |
+| `docs/Historico.md`       | Registro cronológico de ciclos (planejamento, implementação, auditoria, fechamento)              |
+| `docs/Versoes.md`         | Notas de evolução, critérios SemVer, roadmap                                                     |
+| `docs/memoria-projeto.md` | Memória persistente de critérios, padrões e decisões aprovadas                                   |
+| `docs/erros.md`           | Registro de bugs, falhas de compilação, regressões e erros recorrentes com causa raiz e correção |
+| `docs/acertos.md`         | Registro de soluções validadas, ajustes bem-sucedidos e padrões que funcionaram                  |
+| `CONTRIBUTING.md`         | Guia de contribuição                                                                             |
+| `CODE_OF_CONDUCT.md`      | Código de conduta da comunidade                                                                  |
+| `LICENSE.md`             | Licença MIT (Inglês + Português)                                                                 |
 
 ---
 
